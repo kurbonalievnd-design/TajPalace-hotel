@@ -1,0 +1,19 @@
+node_modules/
+.next/
+.data/
+.superpowers/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+!.env.development
+!.env.production
+
+# screenshots made to send to people
+/для шефа/
+# local tool settings
+.claude/

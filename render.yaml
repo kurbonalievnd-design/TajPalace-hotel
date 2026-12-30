@@ -1,0 +1,23 @@
+# Free demo on Render, to show the site by a link. Limits of the free plan: README, "Показать сайт на Render".
+services:
+  - type: web
+    name: taj-palace-hotel
+    runtime: node
+    plan: free
+    region: frankfurt
+    # The public address is built into the pages: Render's own address until a domain is set.
+    buildCommand: npm ci && NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-$RENDER_EXTERNAL_URL}" npm run build
+    startCommand: npm start
+    healthCheckPath: /ru
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taj-palace-db
+          property: connectionString
+
+databases:
+  - name: taj-palace-db
+    plan: free
+    region: frankfurt
+    # Reachable only from the site, not from the internet.
+    ipAllowList: []

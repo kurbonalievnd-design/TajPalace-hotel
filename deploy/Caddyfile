@@ -1,0 +1,11 @@
+# Caddy obtains and renews the SSL certificates itself and redirects HTTP to HTTPS.
+# Ports 80 and 443 must be open, and both DNS records must already point to this server.
+
+tajpalacehotel.tj {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+www.tajpalacehotel.tj {
+	redir https://tajpalacehotel.tj{uri} permanent
+}
